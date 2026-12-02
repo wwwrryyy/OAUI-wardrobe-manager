@@ -1,80 +1,42 @@
-# OUAI — Outfit Organizer & Wardrobe Shuffler
+# OUAI — Wardrobe Organizer & Outfit Shuffler
 
-OUAI (Outfit Selector / Wardrobe Organizer) is a Python-based desktop application that helps users digitize, organize, and randomly generate outfit combinations from their personal wardrobes. It uses **Tkinter** for the graphical user interface, **MySQL** for user-specific data storage, and **Pillow (PIL)** for image processing and rendering.
+Desktop application built with Python, Tkinter, MySQL, and Pillow to organize clothing items and generate outfit combinations. (Also includes a Next.js web frontend in `frontend/`.)
 
----
+## Features
 
-## 🚀 Features
+- **User Accounts**: Sign up and log in with hashed passwords stored in MySQL.
+- **Wardrobe Uploader**: Save image paths for **Tops**, **Bottoms**, and **Shoes** per user.
+- **Outfit Shuffler**: Randomly pairs a top, bottom, and shoes from the user's saved items and displays them in the UI.
 
-- **User Authentication**: Secure Sign-up and Login screen using MySQL to manage user accounts.
-- **Dynamic Wardrobe Tables**: Automatically creates a dedicated SQL table for each registered user to store their wardrobe item paths.
-- **Wardrobe Uploader**: Easy-to-use forms to upload paths for **Tops**, **Bottoms**, and **Shoes**.
-- **Outfit Shuffler**: Randomly selects a combination of tops, bottoms, and shoes from the user's uploaded wardrobe, displaying them vertically in a layout.
-- **Visual Previews**: Renders the JPEG image files of clothing items dynamically within the application UI.
-
----
-
-## 📂 Project Structure
+## Directory Layout
 
 ```text
-Projet1.0/
-├── main.py                # Main application entry point containing Tkinter UI and logic
-├── import mysql.py        # Helper setup script to initialize database and tables
-├── SQL MAIN.txt           # Raw SQL queries for database and user schema setup
-├── mainlogo.ico           # Application logo icon
-└── *.jpeg                 # Sample clothing item images for testing
+OUAI-wardrobe-manager/
+├── main.py            # Desktop Tkinter app
+├── import mysql.py    # Database initialization helper
+├── SQL MAIN.txt       # MySQL schema (USER and WARDROBE_ITEM tables)
+├── mainlogo.ico       # Application icon
+├── frontend/          # Next.js web version
+└── *.jpeg             # Sample clothing images
 ```
 
----
+## Setup & Run (Desktop App)
 
-## 🛠️ Prerequisites & Setup
+Prerequisites: Python 3, MySQL Server.
 
-### 1. Database Setup
-Before running the application, make sure you have **MySQL Server** installed and running.
-
-Run the commands in `SQL MAIN.txt` to initialize the database:
-```sql
-CREATE DATABASE OUAI;
-USE OUAI;
-
-CREATE TABLE USER(
-    USER_ID INT PRIMARY KEY AUTO_INCREMENT,
-    USERNAME VARCHAR(18) UNIQUE NOT NULL,
-    PASSWORD VARCHAR(18) NOT NULL
-);
-```
-
-> [!IMPORTANT]
-> The database connection is configured using environment variables. It is highly recommended to use a dedicated, least-privileged application database user instead of the `root` user:
-> - `DB_HOST`: Database host (default: `localhost`)
-> - `DB_USER`: Database username (default: `root`)
-> - `DB_PASSWORD`: Database password (default: `student`)
-> - `DB_NAME`: Database name (default: `ouai`)
->
-> You can set these in your terminal session before launching the application:
-> ```bash
-> export DB_USER="ouai_user"
-> export DB_PASSWORD="secure_password"
-> ```
-
-
-### 2. Install Python Dependencies
-Install the required libraries using `pip`:
-```bash
-pip install mysql-connector-python pillow
-```
-
----
-
-## 💻 How to Run
-
-1. Make sure your local MySQL instance is running and the database is configured.
-2. Run the entry-point script:
+1. Initialize the database using [`SQL MAIN.txt`](./SQL%20MAIN.txt) (`OUAI` database with `USER` and `WARDROBE_ITEM` tables).
+2. Install Python dependencies:
+   ```bash
+   pip install mysql-connector-python pillow
+   ```
+3. Set database environment variables (`DB_PASSWORD` is required):
+   ```bash
+   export DB_HOST="localhost"
+   export DB_USER="root"
+   export DB_PASSWORD="your_mysql_password"
+   export DB_NAME="ouai"
+   ```
+4. Launch the app:
    ```bash
    python main.py
    ```
-3. Use the GUI to:
-   - **Sign Up**: Create a new account.
-   - **Login**: Enter your credentials.
-   - **Upload**: Enter paths of your clothing images (Tops, Bottoms, and Shoes).
-   - **Shuffle**: Generate a random outfit combination from your wardrobe items.
